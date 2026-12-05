@@ -5,7 +5,7 @@ repo: cv-public-react
 status: done
 owner: claude
 branch: feat/react-erfeamor-com
-pr: cv-infra#49, cv-infra#50, cv-public-react#10
+pr: https://github.com/erfeamor/cv-infra/pull/49 + https://github.com/erfeamor/cv-infra/pull/50 + https://github.com/erfeamor/cv-public-react/pull/10
 depends_on: [T-061]
 risk: low
 security_review: false
@@ -26,8 +26,8 @@ Serve the Next.js site at `react.erfeamor.com` through a Vercel custom domain. T
 
 ## Acceptance criteria
 
-- [ ] `https://react.erfeamor.com` renders the CV over a valid certificate.
-- [ ] `erfeamor.com/react` redirects there (via T-061).
+- [x] `https://react.erfeamor.com` renders the CV over a valid certificate.
+- [x] `erfeamor.com/react` redirects there (via T-061).
 
 ## DONE 2026-11-07
 

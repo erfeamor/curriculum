@@ -54,13 +54,10 @@ Task IDs are grouped by layer: `T-0xx` design/meta/ops (incl. cv-infra) · `T-1x
 
 8. Board-state edits (status/owner flips) are working-tree edits in the meta repo — batch-commit them via a `chore/board-sync` PR periodically or when a milestone completes; don't open a PR per status flip.
 
-## Current work — three tracks
+## Current work
 
-**M2 — Complete the domain model end-to-end** (`experience`, `education`, `skill`, `project` from database to public site). Tasks T-101…T-501. The database schema for all four already exists (`cv-database/sql/migrations/V1__init_schema.sql`); nobody needs to touch the schema for this milestone.
+No milestone is open. M2 (the complete domain model) is tagged `M2` and M3 (cost first, on erfeamor.com) is tagged `M3`; both are in [TASKS.md](TASKS.md) as folded tables.
 
-Two other tracks run alongside M2 and have carried most of the recent work — a reader sent only to M2 gets a misleading picture of where the project is:
+**Start at [TASKS.md](TASKS.md)'s *Now / Next / Later* lane**, which orders the claimable work and marks the dated items; `depends_on` stays authoritative wherever the two disagree. Before trusting any prose in a task file that has been open a while, read [HISTORY.md](HISTORY.md): its sweeps record prose that was true when written and never re-checked.
 
-- **The public-path deployment chain** (T-013 → T-202 → T-014 → T-403 → T-015, plus T-203/T-204/T-404). `cv-bff-node` and `cv-public-vanilla` have never been deployed, so the entire public data path exists only on localhost. This **blocks T-501**, which cannot verify a milestone end-to-end through infrastructure that is absent.
-- **Infra & ops** (the `T-0xx` range, plus the `T-15x` cv-database items boarded alongside it). Security, durability, cost and docs debt. This line named an explicit upper bound twice — `T-001…T-024`, then `T-001…T-028` — and went stale both times within days; it deliberately names no ceiling now, because [TASKS.md](TASKS.md) is the only place a range can be current. Two items here are time-boxed rather than merely open: **T-012** (Paid-vs-teardown) is due **2026-11-01**, and **T-020** holds the console read every date on this board is derived from.
-
-See [TASKS.md](TASKS.md) for all three — **start at its *Now / Next / Later* lane**, which orders the claimable work; `depends_on` stays authoritative wherever the two disagree. Before trusting any prose you find in a task file that has been open a while, read [HISTORY.md](HISTORY.md) — it contains the **board consistency sweeps** (2026-08-17, two on 2026-08-20, 2026-08-22, and 2026-09-23) and narratives from major task merges. Each sweep records prose that was true when written and was never re-checked; the convention is to strike rather than delete, so the corrections are findable and the original error stays readable.
+Done tasks from before 2026-11 often show unticked acceptance boxes. Their evidence is in each file's checkpoint or close-out notes; the boxes were not back-filled.

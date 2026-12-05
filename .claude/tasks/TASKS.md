@@ -4,64 +4,33 @@ Protocol: [README.md](README.md) · Contract: [docs/api-contract.md](../../docs/
 
 One line per task; the task file holds the detail. Merge narratives and superseded reasoning live in HISTORY.md — when a note below stops being current, move it there rather than striking it in place. Done rows are folded under each table.
 
-## Now / Next / Later — refreshed 2026-11-07 (T-061 done: erfeamor.com is live)
+## Now / Next / Later — refreshed 2026-12-05 (board sweep; M3 closed and tagged)
 
-The order to claim in. It is **advice, refreshed at every board-sync**. `depends_on` is authoritative wherever the two disagree, and a lane entry that has gone stale is a board-sync finding, not a rule.
+The order to claim in. It is **advice, refreshed at every board-sync**. `depends_on` is authoritative wherever the two disagree, and a lane entry that has gone stale is a board-sync finding, not a rule. No milestone is open.
 
-**Sizing:** plan by **plan windows and the human's `/usage` figure**, not by the budget probe — it doesn't count subagent spend, which dominates infra work (sessions 1–5, 2026-09-28 → 10-01, measured it; close-outs in [HISTORY.md](HISTORY.md)). High-risk infra has run about 2× its estimates. Host-up work follows `cv-infra/docs/runbooks/` (`drone.md`, `ci-host-replace.md`); pause the reaper with the **`CIKeepAlive` tag**, never by disabling the rule.
+**Now**
+- [T-072](T-072-post-m3-snapshot-and-removed-block.md): **from 2026-12-15**: delete the old data-volume snapshot (human OK needed) and drop the spent `removed` block.
 
-**Now** (all unblocked by T-061)
-- [T-306](T-306-admin-auth-erfeamor-com.md): needs [T-305](T-305-drone-to-github-actions.md) first (admin build on `auth.erfeamor.com`; T-062 is done).
-- Phase B, in parallel: [T-063](T-063-oidc-role-cv-admin-react.md) → [T-305](T-305-drone-to-github-actions.md); [T-117](T-117-jenkins-to-github-actions.md), [T-159](T-159-jenkins-to-github-actions.md).
-- Also free: [T-066](T-066-shrink-mysql-data-volume.md) (shrink the MySQL volume) and [T-067](T-067-spike-no-public-ipv4.md) (the no-IPv4 spike). T-065 (Spot) was decided against on 2026-11-07.
-
-**Next**
-- Phase B ([T-117](T-117-jenkins-to-github-actions.md), [T-159](T-159-jenkins-to-github-actions.md), [T-305](T-305-drone-to-github-actions.md), then [T-064](T-064-delete-ci-host-stack.md)) **before mid-December**, which makes T-058 obsolete.
-- [T-058](T-058-rotate-jenkins-github-pat-2027.md): closed as obsolete (the CI host and the Jenkins token are gone, T-064).
-
-
-**Human**
-- Paid plan since 2026-09-29; all five credit activities done (grant $200). **$104.05** left on 2026-11-02. The rate is **~$0.47/day** (October flat at $0.456/day plus the hosted zone; T-051 modelled $0.51), enough until about mid-June 2027, before the credits expire on 2027-07-12. Charges past them bill the card; the budget alarms are the guard.
-
-Recent close-outs: 2026-11-07 **T-212** (the BFF deploy smoke test runs against erfeamor.com; amd64 drop declined); 2026-11-07 **T-066** (MySQL data volume 8 → 2 GiB as a new volume, rows and CV hash identical; app host now `i-01d65fad1c681070c`; the old volume is deleted in T-069); 2026-11-07 **T-065** (decided against Spot: eu-west-3a has scarce Spot capacity and a stopped instance could not be restarted; the ghost-instance guard was proven; the app host stays on-demand); 2026-11-07 **T-062** (Cognito hosted UI and token endpoint at `auth.erfeamor.com`; the BFF uses it; the prefix domain stays until T-306); 2026-11-07 **T-410** (react.erfeamor.com serves cv-public-react from Vercel; `/react` is a 301; `metadataBase` set); 2026-11-07 **T-061** (erfeamor.com serves the apex, `/admin/`, `/bff`, `/api` over a us-east-1 certificate; `www` and `/react` redirect; CORS origins are an SSM parameter; app host now `i-009de3a4d696f6213`); 2026-11-06 **T-038** (check 8 converged: 0 false positives and 0 misses over 107 trees; line numbers now come from parser source offsets); 2026-11-06 T-059 (the doorbell ignores tag pushes); 2026-11-04 **T-504** (`M2` tagged in all 9 repos, pinned by `releases/M2.json`, immutable through tag rulesets); 2026-11-02 **T-040** (Jenkins token rotated; rotations now re-provision on apply); 2026-10-08 T-056 + T-057 (README drift from T-502's audit); 2026-10-08 **T-502** (final docs + Mermaid diagram; the roadmap is complete); 2026-10-08 **T-055** (`cv-redeploy` resolves every input before removing the running container; app host now `i-05c8e011117d30b34`); 2026-10-08 **T-054** (app logs in CloudWatch; app host now `i-0ec8607bffc070d6a`); 2026-10-07 T-052 (decided: app logs to CloudWatch via T-054, metrics local by design); T-050 (ECR keeps latest + 4 shas per repo); **T-501: milestone M2** (absorbs T-015); **T-049 + T-158** (production migrations run from cv-database's master after Jenkins is green; schema-first ordering rule in both repos); 2026-10-06 T-503 (the human's CV is live), T-005, T-048, T-047/T-112/T-203 (automated deploys); 2026-10-05 T-035, T-025, T-116, T-044, T-303. Narratives are in each task file and [HISTORY.md](HISTORY.md).
+**Next** (unscheduled, claim in any order)
+- [T-073](T-073-docs-still-describe-retired-ci.md): `README.es.md` and two sibling docs still describe Jenkins/Drone.
+- [T-307](T-307-admin-sign-out-button.md): the admin has no way to sign out.
 
 **Later / conditional**
-- [T-507](T-507-decide-cv-serverless-after-credits.md): **dated**, not before **2027-05-01**: re-decide moving the CV to serverless with budgetPlanner's real cost and Aurora DSQL experience, before the credits expire on 2027-07-12.
-- [T-021](T-021-mysql-password-rotation-persistent-datadir.md): T-004 decided **not** to rotate `db_password`, so this has no trigger today. Claim it **before** anyone changes `db_password` for any reason.
+- [T-507](T-507-decide-cv-serverless-after-credits.md): **dated**, not before **2027-05-01**: re-decide moving the CV to serverless before the credits expire on 2027-07-12.
+- [T-021](T-021-mysql-password-rotation-persistent-datadir.md): no trigger today (T-004 decided not to rotate). Claim it **before** anyone changes `db_password` for any reason.
 
-## M3 — Cost first, on erfeamor.com (planned 2026-11-07)
+**Human**
+- **Cost, read 2026-12-05:** $93.44 of credits left, ~$0.26/day (the Route 53 zone's $0.50 posts on the 1st), so some credits expire unused on 2027-07-12 and the card is billed from then. The budget alarms are the guard.
+- **Domain:** `erfeamor.com` auto-renews (expires 2027-09-29), ~$15/year, billed apart from the credits.
 
-**Goal:** cut the monthly bill before the credits expire on **2027-07-12**, which they do whatever is saved, so the prize is the bill after that date. Move the project onto `erfeamor.com` at the same time.
-- **Today:** ~$14.2/month.
-- **Target:** **~$8.4/month** if T-067 says go, **~$12.0** if not (was ~$2.6 / ~$6.2 before T-065 was dropped), plus the domain renewal (~$15/year).
+**Sizing:** plan by **plan windows and the human's `/usage` figure**, not by the budget probe: it doesn't count subagent spend.
 
-**Decisions (human, 2026-11-07):**
-- trim the EC2 now; price serverless later (T-506);
-- move Jenkins and Drone to GitHub Actions and delete the CI host;
-- serve the Next.js site at `react.erfeamor.com`;
-- accept Spot for the app host (reversed the same day by T-065's evidence: no Spot).
+## M3 — Cost first, on erfeamor.com — done 2026-11-15, tagged `M3`
 
-**Routing:**
+The CI host is gone, the app host has no public IPv4, and the site serves on `erfeamor.com`. The run rate went from ~$0.51 to ~$0.26/day. [`releases/M3.json`](../../releases/M3.json) pins the tag; the plan, targets and order are in [HISTORY.md](HISTORY.md) (2026-12-05).
 
-| URL | Served by |
-|---|---|
-| `erfeamor.com/` | cv-public-vanilla |
-| `/admin/` | cv-admin-react |
-| `/api/*`, `/bff/*` | domain service and BFF |
-| `react.erfeamor.com` | Vercel |
-| `auth.erfeamor.com` | Cognito |
-| `www.erfeamor.com`, `/react*` | 301 redirects |
-
-**Savings per month:** CI host ~$2.0; Spot ~$5.8 (dropped, T-065); data volume from 8 to 2 GB ~$0.6; no public IPv4 $3.6 (only if T-067 says go).
-
-**Order:**
-1. T-060 → T-061 → T-062 / T-410.
-2. T-061 → T-117, T-159, T-212.
-3. T-063 → T-305 → T-306.
-4. T-117 + T-159 + T-305 → T-064 (before mid-December).
-5. T-066 (independent; T-065 was dropped).
-6. T-067 → T-070 → T-071 → T-068.
-7. T-069 closes M3.
+<details>
+<summary>M3 — 19 done</summary>
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
@@ -84,7 +53,8 @@ Recent close-outs: 2026-11-07 **T-212** (the BFF deploy smoke test runs against 
 | [T-068](T-068-app-host-vpc-origin-no-eip.md) | App host behind a CloudFront VPC origin; release the EIP | cv-infra | done | claude | T-067, T-070, T-071 | [cv-infra#55](https://github.com/erfeamor/cv-infra/pull/55) |
 | [T-069](T-069-m3-hygiene-budgets-remeasure-close.md) | M3 close: hygiene, budgets, re-measure, docs, tag M3 | cv-infra + cv-project (meta) | done | infrastructure-engineer | T-064, T-066, T-068 | [cv-infra#62](https://github.com/erfeamor/cv-infra/pull/62) |
 | [T-506](T-506-spike-serverless.md) | Spike: serverless (Lambda + a database off MySQL) priced against the trimmed host | cross-repo | done | tech-product-owner | T-069 | [#145](https://github.com/erfeamor/curriculum/pull/145) |
-| [T-507](T-507-decide-cv-serverless-after-credits.md) | Decide whether to move the CV to serverless before the credits expire (not before 2027-05-01) | cross-repo | todo |  | T-506 ✔ | |
+
+</details>
 
 ## M2 — Complete the domain model end-to-end
 
@@ -123,7 +93,6 @@ Tasks in [T-501](T-501-e2e-cv-milestone.md)'s transitive `depends_on` — **comp
 
 ### Before claiming
 
-- **The domain waves, the rendering tasks and the deployment chain are all done.** [T-503](T-503-production-cv-content.md) (real production content) is done too, so **[T-501](T-501-e2e-cv-milestone.md) is claimable**.
 - **Read contract design rule 7's carve-outs before writing a consumer.** Requests are the opposite (`PUT` replaces, so an omitted optional in a *request* body IS the empty case), and `endDate` is not governed by rule 7 at all — always emitted, its `null` means "current" under rule 3.
 - **Probe a guard, don't read it.** The T-205 → T-210 lineage caught several type-level guards passing for the wrong reason, each found only by making the defect and watching the check stay green. Narratives in HISTORY.md.
 - **Concurrency lesson from T-103:** highest-risk tasks (composite key, upsert, 409) should start first so review convergence failures surface earliest.
@@ -141,6 +110,7 @@ Real defects, security fixes and CI debt in the product repos that **T-501 does 
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
+| [T-307](T-307-admin-sign-out-button.md) | Admin UI: add a Sign out button (`logout()` exists, nothing calls it) | cv-admin-react | todo |  | T-306 ✔ | |
 
 <details>
 <summary>Defects, hygiene & hardening — 20 done</summary>
@@ -172,17 +142,17 @@ Real defects, security fixes and CI debt in the product repos that **T-501 does 
 
 ## Infra & ops (outside M2)
 
-[T-012](T-012-aws-endgame-decision.md) decided **A (go Paid, trimmed)** on 2026-09-24 and closed 2026-10-01 (Paid since 09-29, all credit activities done, $120.75 left), so the hardening and cost trims below are all worth doing. **cv-infra applies are strictly serial** — one root module, one state (in S3 with a DynamoDB lock since T-004, so a concurrent apply blocks rather than corrupts).
+**cv-infra applies are strictly serial**: one root module, one state (S3 with a DynamoDB lock since T-004). The endgame decision ([T-012](T-012-aws-endgame-decision.md): go Paid) is closed; current cost figures are in `cv-infra/CLAUDE.md`.
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
 | [T-021](T-021-mysql-password-rotation-persistent-datadir.md) | Rotating `db_password` breaks silently now the datadir persists | cv-infra | todo | | T-018 | |
-| [T-038](T-038-board-check-link-check-live-use-re-review.md) | Re-review board-check's check 8 (link integrity) after two weeks of real edits — not before 2026-10-12 | cv-project (meta) | done | tech-product-owner | T-032 | [#128](https://github.com/erfeamor/curriculum/pull/128) |
-| [T-058](T-058-rotate-jenkins-github-pat-2027.md) | Rotate Jenkins' GitHub token again — expires 2027-01-30 (closed as obsolete by [T-064](T-064-delete-ci-host-stack.md), 2026-11-09) | cv-infra | done | infrastructure-engineer | T-040 ✔ | none |
-| [T-059](T-059-doorbell-skip-tag-pushes.md) | Doorbell: ignore tag pushes, so a release tag doesn't wake the CI host (before M3) | cv-infra | done | tech-product-owner | T-504 ✔ | [cv-infra#47](https://github.com/erfeamor/cv-infra/pull/47) |
+| [T-072](T-072-post-m3-snapshot-and-removed-block.md) | After 2026-12-15: delete the old data-volume snapshot and the `removed` block | cv-infra | todo |  | T-069 ✔ | |
+| [T-073](T-073-docs-still-describe-retired-ci.md) | Docs still describing the retired CI host (`README.es.md` and two sibling files) | cross-repo | todo |  | T-064 ✔ | |
+| [T-507](T-507-decide-cv-serverless-after-credits.md) | Decide whether to move the CV to serverless before the credits expire (not before 2027-05-01) | cross-repo | todo |  | T-506 ✔ | |
 
 <details>
-<summary>Infra & ops — 56 done</summary>
+<summary>Infra & ops — 59 done</summary>
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
@@ -242,6 +212,9 @@ Real defects, security fixes and CI debt in the product repos that **T-501 does 
 | [T-157](T-157-migration-version-columns.md) | cv-database V2: additive `version` columns on person + sections (split from T-113); reaches production via T-044's `cv-redeploy migrate` | cv-database | done | tech-product-owner | T-046 ✔ | [cv-database#7](https://github.com/erfeamor/cv-database/pull/7) |
 | [T-047](T-047-ci-deploy-roles-and-ssm-documents.md) | GitHub OIDC deploy roles for the domain service and BFF + one SSM document per service (`cv-redeploy <svc>` only); for T-112/T-203 | cv-infra | done | tech-product-owner | T-044 ✔, T-045 ✔ | [cv-infra#37](https://github.com/erfeamor/cv-infra/pull/37) |
 | [T-048](T-048-jenkins-misses-push-when-ci-host-up.md) | **A push to a Jenkins repo while the CI host is up never reaches Jenkins** (the doorbell no-ops; Jenkins only scans on boot); found live at T-112's merge | cv-infra | done | tech-product-owner | — | [cv-infra#38](https://github.com/erfeamor/cv-infra/pull/38) |
+| [T-038](T-038-board-check-link-check-live-use-re-review.md) | Re-review board-check's check 8 (link integrity) after two weeks of real edits — not before 2026-10-12 | cv-project (meta) | done | tech-product-owner | T-032 | [#128](https://github.com/erfeamor/curriculum/pull/128) |
+| [T-058](T-058-rotate-jenkins-github-pat-2027.md) | Rotate Jenkins' GitHub token again — expires 2027-01-30 (closed as obsolete by [T-064](T-064-delete-ci-host-stack.md), 2026-11-09) | cv-infra | done | infrastructure-engineer | T-040 ✔ | none |
+| [T-059](T-059-doorbell-skip-tag-pushes.md) | Doorbell: ignore tag pushes, so a release tag doesn't wake the CI host (before M3) | cv-infra | done | tech-product-owner | T-504 ✔ | [cv-infra#47](https://github.com/erfeamor/cv-infra/pull/47) |
 
 </details>
 
