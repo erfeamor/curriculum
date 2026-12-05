@@ -25,14 +25,12 @@ Split out of T-068 at its H1 (2026-11-08). The no-public-IPv4 host cannot reach 
 
 ## Acceptance criteria
 
-- [ ] Plan test and check-static pin the two scoped statements (write: cv-database role, `migrations/*`; read: app host, `migrations/*`).
-- [ ] The harness proves: object present -> used; object missing -> git fallback; any other S3 error -> `cv-redeploy migrate` fails without touching the running container.
-- [ ] After apply and a manual upload of the tarball, `cv-redeploy migrate` runs from S3 on the live host.
+- [x] Plan test and check-static pin the two scoped statements (write: cv-database role, `migrations/*`; read: app host, `migrations/*`).
+- [x] The harness proves: object present -> used; object missing -> git fallback; any other S3 error -> `cv-redeploy migrate` fails without touching the running container.
+- [x] After apply and a manual upload of the tarball, `cv-redeploy migrate` runs from S3 on the live host.
 
 ## DONE (2026-11-08)
 
 cv-infra#54 merged and applied (app host replaced, data volume reattached). Acceptance 3 proven live together with T-071: with the object published, `cv-redeploy migrate` read it from S3 with no git fallback. Before the publish it took the 404 → git fallback, as designed.
 
-## DONE (2026-11-08)
-
-cv-infra#54 merged and applied (app host replaced, data volume reattached). Acceptance 3 proven live together with T-071: with the object published, `cv-redeploy migrate` read it from S3 with no git fallback. Before the publish it took the 404 → git fallback, as designed.
+Boxes ticked 2026-12-05: 1 by `t070_migration_sql_through_s3` and check-static 28; 2 as built then (T-068 later removed the git fallback: a missing object is now fatal); 3 by the note above.

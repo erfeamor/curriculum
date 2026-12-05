@@ -5,7 +5,7 @@ repo: cv-infra
 status: done
 owner: claude
 branch: feat/app-host-spot
-pr: "-"
+pr: none   # decided against; no code
 depends_on: [T-061]
 risk: high
 security_review: true
