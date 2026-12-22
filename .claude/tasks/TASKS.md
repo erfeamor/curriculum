@@ -147,7 +147,7 @@ Real defects, security fixes and CI debt in the product repos that **T-501 does 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
 | [T-021](T-021-mysql-password-rotation-persistent-datadir.md) | Rotating `db_password` breaks silently now the datadir persists | cv-infra | todo | | T-018 | |
-| [T-073](T-073-docs-still-describe-retired-ci.md) | Docs still describing the retired CI host (`README.es.md` and two sibling files) | cross-repo | todo |  | T-064 ✔ | |
+| [T-073](T-073-docs-still-describe-retired-ci.md) | Docs still describing the retired CI host (`README.es.md` and two sibling files) | cross-repo | in_review |  | T-064 ✔ | |
 | [T-507](T-507-decide-cv-serverless-after-credits.md) | Decide whether to move the CV to serverless before the credits expire (not before 2027-05-01) | cross-repo | todo |  | T-506 ✔ | |
 
 <details>

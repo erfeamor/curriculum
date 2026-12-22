@@ -2,10 +2,10 @@
 id: T-073
 title: "Docs still describing the retired CI host"
 repo: cross-repo
-status: todo
-owner:
+status: in_review
+owner: tech-product-owner
 branch: docs/retire-ci-host-prose
-pr:
+pr: https://github.com/erfeamor/curriculum/pull/148
 depends_on: [T-064]
 risk: trivial
 security_review: false
@@ -25,5 +25,9 @@ One PR per repo:
 
 ## Acceptance criteria
 
-- [ ] No current-state prose in any repo's docs names Jenkins, Drone or the doorbell as live. Historical notes stay.
-- [ ] `README.es.md` matches `README.md`'s CI, deploy and infrastructure sections.
+- [x] No current-state prose in any repo's docs names Jenkins, Drone or the doorbell as live. Historical notes stay.
+- [x] `README.es.md` matches `README.md`'s CI, deploy and infrastructure sections.
+
+## Progress (2026-12-22)
+
+One PR per repo: meta (this one), [cv-admin-react#20](https://github.com/erfeamor/cv-admin-react/pull/20), [cv-observability#4](https://github.com/erfeamor/cv-observability/pull/4). `README.es.md` now mirrors `README.md` for CI/CD, infrastructure and roadmap (CRLF endings kept). The status moves to done when all three are merged.
