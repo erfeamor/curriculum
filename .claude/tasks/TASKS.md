@@ -9,7 +9,7 @@ One line per task; the task file holds the detail. Merge narratives and supersed
 The order to claim in. It is **advice, refreshed at every board-sync**. `depends_on` is authoritative wherever the two disagree, and a lane entry that has gone stale is a board-sync finding, not a rule. No milestone is open.
 
 **Now**
-- [T-072](T-072-post-m3-snapshot-and-removed-block.md): **from 2026-12-15**: delete the old data-volume snapshot (human OK needed) and drop the spent `removed` block.
+- Nothing is dated and due. Start with the **Next** items below.
 
 **Next** (unscheduled, claim in any order)
 - [T-073](T-073-docs-still-describe-retired-ci.md): `README.es.md` and two sibling docs still describe Jenkins/Drone.
@@ -147,12 +147,11 @@ Real defects, security fixes and CI debt in the product repos that **T-501 does 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
 | [T-021](T-021-mysql-password-rotation-persistent-datadir.md) | Rotating `db_password` breaks silently now the datadir persists | cv-infra | todo | | T-018 | |
-| [T-072](T-072-post-m3-snapshot-and-removed-block.md) | After 2026-12-15: delete the old data-volume snapshot and the `removed` block | cv-infra | todo |  | T-069 ✔ | |
 | [T-073](T-073-docs-still-describe-retired-ci.md) | Docs still describing the retired CI host (`README.es.md` and two sibling files) | cross-repo | todo |  | T-064 ✔ | |
 | [T-507](T-507-decide-cv-serverless-after-credits.md) | Decide whether to move the CV to serverless before the credits expire (not before 2027-05-01) | cross-repo | todo |  | T-506 ✔ | |
 
 <details>
-<summary>Infra & ops — 59 done</summary>
+<summary>Infra & ops — 60 done</summary>
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
@@ -215,6 +214,7 @@ Real defects, security fixes and CI debt in the product repos that **T-501 does 
 | [T-038](T-038-board-check-link-check-live-use-re-review.md) | Re-review board-check's check 8 (link integrity) after two weeks of real edits — not before 2026-10-12 | cv-project (meta) | done | tech-product-owner | T-032 | [#128](https://github.com/erfeamor/curriculum/pull/128) |
 | [T-058](T-058-rotate-jenkins-github-pat-2027.md) | Rotate Jenkins' GitHub token again — expires 2027-01-30 (closed as obsolete by [T-064](T-064-delete-ci-host-stack.md), 2026-11-09) | cv-infra | done | infrastructure-engineer | T-040 ✔ | none |
 | [T-059](T-059-doorbell-skip-tag-pushes.md) | Doorbell: ignore tag pushes, so a release tag doesn't wake the CI host (before M3) | cv-infra | done | tech-product-owner | T-504 ✔ | [cv-infra#47](https://github.com/erfeamor/cv-infra/pull/47) |
+| [T-072](T-072-post-m3-snapshot-and-removed-block.md) | After 2026-12-15: delete the old data-volume snapshot and the `removed` block | cv-infra | done | tech-product-owner | T-069 ✔ | [cv-infra#63](https://github.com/erfeamor/cv-infra/pull/63) |
 
 </details>
 
