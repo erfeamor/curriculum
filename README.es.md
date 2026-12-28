@@ -5,7 +5,7 @@
 # 📘 Proyecto: Currículum Interactivo — Demo Tecnológica Full‑Stack
 
 Este proyecto es una **demo tecnológica integral** diseñada para mostrar dominio de múltiples tecnologías, arquitecturas, patrones y prácticas modernas de desarrollo.  
-El sistema se compone de varias capas independientes, cada una ubicada en su propio repositorio y desplegada mediante pipelines distintos (Jenkins, GitHub Actions y DroneCI).
+El sistema se compone de varias capas independientes, cada una ubicada en su propio repositorio y desplegada mediante su propio pipeline (GitHub Actions en todos, más Vercel para el sitio Next.js).
 
 ---
 
@@ -158,31 +158,31 @@ Cada repositorio implementa TDD desde el inicio:
 
 ---
 
-## 🚀 CI/CD — Jenkins, GitHub Actions y DroneCI
+## 🚀 CI/CD — GitHub Actions (y Vercel)
 
-Cada repositorio usa un pipeline distinto para demostrar dominio de varias herramientas:
+Cada repositorio ejecuta sus comprobaciones en GitHub Actions, salvo el sitio Next.js, que se construye en Vercel. (Jenkins y Drone corrían en un host de CI dedicado hasta el 2026-11-09; se retiraron para recortar costes.)
 
 | Repositorio | CI | Deploy (desde `master`) |
 |-------------|----------|----------|
-| cv-domain-service | Jenkins | GitHub Actions (`deploy.yml`): con Jenkins en verde, imagen multi-arch → ECR → SSM `cv-redeploy-domain-service` |
+| cv-domain-service | GitHub Actions | GitHub Actions (`deploy.yml`): con la puerta de tests compartida en verde, imagen multi-arch → ECR → SSM `cv-redeploy-domain-service` |
 | cv-bff-node | GitHub Actions | el mismo workflow: imagen multi-arch → ECR → SSM `cv-redeploy-bff-node` |
-| cv-admin-react | DroneCI | Drone: build → S3 `admin/` → invalidación de CloudFront |
+| cv-admin-react | GitHub Actions | el mismo workflow (OIDC): build → S3 `admin/` → invalidación de CloudFront |
 | cv-public-vanilla | GitHub Actions | el mismo workflow (OIDC): build → raíz de S3 → invalidación de CloudFront |
 | cv-public-react | Vercel | Vercel (ISR desde el BFF desplegado) |
-| cv-database | Jenkins | GitHub Actions (`migrate.yml`), solo cuando un push cambia `sql/migrations/**`: con Jenkins en verde, SSM `cv-redeploy-migrate` ejecuta Flyway en producción |
+| cv-database | GitHub Actions | GitHub Actions (`migrate.yml`), solo cuando un push cambia `sql/migrations/**`: con la puerta de migraciones (Flyway contra un contenedor MySQL 8.4) en verde, SSM `cv-redeploy-migrate` ejecuta Flyway en producción |
 | cv-observability | GitHub Actions | — (solo stack local de desarrollo) |
 
-La columna de CI ejecuta lint, tests (TDD) y build; la de cv-observability solo valida su fichero compose y la configuración de Prometheus. Los deploys de GitHub Actions asumen roles OIDC limitados a master y no guardan ninguna credencial. El deploy del admin desde Drone es la excepción: usa una clave de acceso IAM estática guardada en Drone, en el host de CI.
+La columna de CI ejecuta lint, tests (TDD) y build; la de cv-observability solo valida su fichero compose y la configuración de Prometheus. Los deploys asumen roles OIDC limitados a master y no guardan ninguna credencial; no queda ninguna en ningún sitio.
 
 ---
 
 ## ☁️ Infraestructura Cloud (AWS, eu-west-3)
 
-Desplegada con Terraform. La cuenta está en el plan Paid de AWS desde el 2026-09-29 y se paga primero con créditos (modelo de costes en `cv-infra`). Verificado contra la cuenta el 2026-10-07:
+Desplegada con Terraform. La cuenta está en el plan Paid de AWS desde el 2026-09-29 y se paga primero con créditos (modelo de costes en `cv-infra`). Verificado contra la cuenta el 2026-10-07 y actualizado hasta M3 (2026-11-15):
 
 ### Servicios utilizados
 - **Host de aplicación EC2 `t4g.micro` (Graviton)**  
-  Ejecuta el servicio de dominio (Java) y el BFF (Node) como contenedores. Un host de CI `t3.small` aparte ejecuta Jenkins y Drone y solo se arranca para los builds.
+  Ejecuta el servicio de dominio (Java) y el BFF (Node) como contenedores.
 - **MySQL 8.4 autoalojado (contenedor en la EC2 del servicio de dominio)**  
   Base de datos principal — corre junto a la app en lugar de RDS, lo que evita el coste de la instancia RDS y el cargo de Extended Support de MySQL 8.0.
 - **S3 + CloudFront**  
@@ -190,7 +190,7 @@ Desplegada con Terraform. La cuenta está en el plan Paid de AWS desde el 2026-0
 - **AWS Cognito**  
   Autenticación.
 - **CloudWatch Logs**  
-  Los logs de los contenedores del servicio de dominio y del BFF (desde T-054), más las Lambdas doorbell y reaper del host de CI. MongoDB Atlas es una opción de diseño, no desplegada. Prometheus/Grafana solo corren en el stack local de desarrollo, por diseño (T-052).
+  Los logs de los contenedores del servicio de dominio y del BFF (desde T-054). MongoDB Atlas es una opción de diseño, no desplegada. Prometheus/Grafana solo corren en el stack local de desarrollo, por diseño (T-052).
 - **SSM Parameter Store**  
   Gestión de secretos.
 
@@ -256,8 +256,8 @@ Cada repo de producto también incluye su propio `.devcontainer/devcontainer.jso
 - [x] Crear Vanilla Landing (CV completo; desplegado en la raíz de CloudFront)
 - [x] Crear el sitio público optimizado con Next.js (CV completo; ISR desde el BFF desplegado; en Vercel)
 - [x] Configurar observabilidad (logs de las apps en CloudWatch en producción; métricas solo en el stack local de desarrollo, por diseño: T-052/T-054)
-- [x] Desplegar infraestructura AWS — Terraform aplicado en eu-west-3 (un host EC2 de aplicación con el servicio de dominio y el BFF junto a un contenedor MySQL 8.4 autoalojado, S3+CloudFront para el admin y el sitio vanilla, Cognito, ECR, un host de CI bajo demanda para Jenkins y Drone)
-- [x] Configurar pipelines CI/CD (Jenkins ×2, GitHub Actions ×5, DroneCI ×1, Vercel ×1); el servicio de dominio y el BFF se despliegan solos en cada push a master, cv-database migra producción cuando llega una migración a master, el admin se despliega desde Drone y el sitio vanilla desde GitHub Actions
+- [x] Desplegar infraestructura AWS — Terraform aplicado en eu-west-3 (un host EC2 de aplicación con el servicio de dominio y el BFF junto a un contenedor MySQL 8.4 autoalojado, S3+CloudFront para el admin y el sitio vanilla, Cognito, ECR)
+- [x] Configurar pipelines CI/CD (GitHub Actions ×6, Vercel ×1); el servicio de dominio y el BFF se despliegan solos en cada push a master, cv-database migra producción cuando llega una migración a master, y el admin y el sitio vanilla se despliegan desde GitHub Actions
 - [x] Documentación final y diagrama de arquitectura ([docs/architecture.md](docs/architecture.md))
 
 La hoja de ruta terminada está etiquetada como **`M2`** en los nueve repos. [`releases/M2.json`](releases/M2.json) fija el commit de cada repo, y las etiquetas no se pueden mover ni borrar. Para reproducirla: `git checkout M2 && scripts/release-checkout.sh M2 && scripts/release-verify.sh M2`.
