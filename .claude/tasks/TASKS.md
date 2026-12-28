@@ -12,7 +12,6 @@ The order to claim in. It is **advice, refreshed at every board-sync**. `depends
 - Nothing is dated and due. Start with the **Next** items below.
 
 **Next** (unscheduled, claim in any order)
-- [T-073](T-073-docs-still-describe-retired-ci.md): `README.es.md` and two sibling docs still describe Jenkins/Drone.
 - [T-307](T-307-admin-sign-out-button.md): the admin has no way to sign out.
 
 **Later / conditional**
@@ -147,14 +146,14 @@ Real defects, security fixes and CI debt in the product repos that **T-501 does 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
 | [T-021](T-021-mysql-password-rotation-persistent-datadir.md) | Rotating `db_password` breaks silently now the datadir persists | cv-infra | todo | | T-018 | |
-| [T-073](T-073-docs-still-describe-retired-ci.md) | Docs still describing the retired CI host (`README.es.md` and two sibling files) | cross-repo | in_review |  | T-064 ✔ | |
 | [T-507](T-507-decide-cv-serverless-after-credits.md) | Decide whether to move the CV to serverless before the credits expire (not before 2027-05-01) | cross-repo | todo |  | T-506 ✔ | |
 
 <details>
-<summary>Infra & ops — 60 done</summary>
+<summary>Infra & ops — 61 done</summary>
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
+| [T-073](T-073-docs-still-describe-retired-ci.md) | Docs still describing the retired CI host (`README.es.md` and two sibling files) | cross-repo | done | tech-product-owner | T-064 ✔ | [curriculum#148](https://github.com/erfeamor/curriculum/pull/148), [cv-admin-react#20](https://github.com/erfeamor/cv-admin-react/pull/20), [cv-observability#4](https://github.com/erfeamor/cv-observability/pull/4) |
 | [T-040](T-040-jenkins-github-pat-expiry.md) | The CI GitHub token Jenkins uses expires 2026-11-06 — rotate it (rotated 2026-11-02; next expiry 2027-01-30, T-058) | cv-infra | done | tech-product-owner | — | [cv-infra#46](https://github.com/erfeamor/cv-infra/pull/46) |
 | [T-057](T-057-cv-observability-docs-reflect-decision.md) | cv-observability docs predate T-052/T-054 (logging 'not wired up yet'; pipeline) (from T-502's audit) | cv-observability | done | tech-product-owner | — | [cv-observability#3](https://github.com/erfeamor/cv-observability/pull/3) |
 | [T-056](T-056-cv-infra-readme-free-tier-drift.md) | cv-infra README still says 'kept within the AWS Free Tier' (from T-502's audit) | cv-infra | done | tech-product-owner | — | [cv-infra#45](https://github.com/erfeamor/cv-infra/pull/45) |

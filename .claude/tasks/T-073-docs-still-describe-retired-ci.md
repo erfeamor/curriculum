@@ -2,7 +2,7 @@
 id: T-073
 title: "Docs still describing the retired CI host"
 repo: cross-repo
-status: in_review
+status: done
 owner: tech-product-owner
 branch: docs/retire-ci-host-prose
 pr: https://github.com/erfeamor/curriculum/pull/148
@@ -30,4 +30,4 @@ One PR per repo:
 
 ## Progress (2026-12-22)
 
-One PR per repo: meta (this one), [cv-admin-react#20](https://github.com/erfeamor/cv-admin-react/pull/20), [cv-observability#4](https://github.com/erfeamor/cv-observability/pull/4). `README.es.md` now mirrors `README.md` for CI/CD, infrastructure and roadmap (CRLF endings kept). The status moves to done when all three are merged.
+One PR per repo: meta (this one), [cv-admin-react#20](https://github.com/erfeamor/cv-admin-react/pull/20), [cv-observability#4](https://github.com/erfeamor/cv-observability/pull/4). `README.es.md` now mirrors `README.md` for CI/CD, infrastructure and roadmap (CRLF endings kept). All three merged 2026-12-28.
