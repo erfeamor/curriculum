@@ -12,6 +12,7 @@ The order to claim in. It is **advice, refreshed at every board-sync**. `depends
 - Nothing is dated and due. Start with the **Next** items below.
 
 **Next** (unscheduled, claim in any order)
+- **M4 (the 3D city):** start with [T-411](T-411-spike-city-layout-and-navigation.md), the spike, and [T-412](T-412-decide-contact-and-others-data.md), the data decision; both are free to claim. The rest of M4 follows `depends_on`.
 - [T-307](T-307-admin-sign-out-button.md): the admin has no way to sign out.
 
 **Later / conditional**
@@ -23,6 +24,25 @@ The order to claim in. It is **advice, refreshed at every board-sync**. `depends
 - **Domain:** `erfeamor.com` auto-renews (expires 2027-09-29), ~$15/year, billed apart from the credits.
 
 **Sizing:** plan by **plan windows and the human's `/usage` figure**, not by the budget probe: it doesn't count subagent spend.
+
+## M4 — The CV as a 3D city
+
+Decided 2026-12-29: `cv-public-vanilla` gains a lazy-loaded Three.js city (**option B**: same repo, the HTML CV stays the default and the fallback, with a visible 3D on/off switch). **Look 1** (low-poly, procedural, isometric camera, click-to-fly) first; Look 2 (landmarks) is conditional (T-421). Districts: centre = person and contact; financial = experience; university campus = education; leisure = skills; industrial = projects; plus a new district for "others". **Open data gap:** the public payload carries no contact and no fifth section ([T-412](T-412-decide-contact-and-others-data.md)). Order: spike first, then tooling, layout, scene, navigation, panels, entry/fallback, performance, docs, tag.
+
+| ID | Title | Repo | Status | Owner | Depends on | PR |
+|----|-------|------|--------|-------|------------|----|
+| [T-411](T-411-spike-city-layout-and-navigation.md) | Spike: the city's layout rules and navigation feel, with fake data | cv-public-vanilla | todo |  | — | |
+| [T-412](T-412-decide-contact-and-others-data.md) | Decide the data behind the centre's contact and the others district | cross-repo | todo |  | — | |
+| [T-413](T-413-city-tooling-three-lazy-chunk-budget-and-smoke-test.md) | Tooling: add Three.js as a lazy chunk, a size budget gate and a headless WebGL smoke test | cv-public-vanilla | todo |  | T-411 | |
+| [T-414](T-414-city-layout-engine.md) | Pure layout engine: CV payload to a city plan, with tests | cv-public-vanilla | todo |  | T-411, T-412 | |
+| [T-415](T-415-city-scene-look-1.md) | Scene: render the plan as a low-poly city (Look 1) | cv-public-vanilla | todo |  | T-413, T-414 | |
+| [T-416](T-416-city-navigation.md) | Navigation: click-to-fly along roads, minimap, district menu, keyboard | cv-public-vanilla | todo |  | T-415 | |
+| [T-417](T-417-city-detail-panels-and-a11y.md) | Detail panels in HTML over the canvas, accessible | cv-public-vanilla | todo |  | T-416 | |
+| [T-418](T-418-city-entry-fallback-and-3d-toggle.md) | Entry, fallback and a 3D off switch | cv-public-vanilla | todo |  | T-413 | |
+| [T-419](T-419-city-performance-and-mobile-pass.md) | Performance and mobile pass against the budget | cv-public-vanilla | todo |  | T-416, T-417, T-418 | |
+| [T-420](T-420-city-docs-and-deploy-check.md) | Docs and the live check on erfeamor.com | cross-repo | todo |  | T-419 | |
+| [T-508](T-508-m4-release-tag-all-repos.md) | Tag M4 in all nine repos | cross-repo | todo |  | T-420, T-412 | |
+| [T-421](T-421-city-look-2-landmarks.md) | Look 2: a glTF landmark per district (conditional) | cv-public-vanilla | todo |  | T-419 | |
 
 ## M3 — Cost first, on erfeamor.com — done 2026-11-15, tagged `M3`
 
