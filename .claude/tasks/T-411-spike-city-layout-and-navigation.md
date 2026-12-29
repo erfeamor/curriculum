@@ -2,8 +2,8 @@
 id: T-411
 title: "Spike: the city's layout rules and navigation feel, with fake data"
 repo: cv-public-vanilla
-status: todo
-owner:
+status: in_progress
+owner: tech-product-owner
 branch: spike/city-prototype
 pr:
 depends_on: []

@@ -31,7 +31,7 @@ Decided 2026-12-29: `cv-public-vanilla` gains a lazy-loaded Three.js city (**opt
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
-| [T-411](T-411-spike-city-layout-and-navigation.md) | Spike: the city's layout rules and navigation feel, with fake data | cv-public-vanilla | todo |  | — | |
+| [T-411](T-411-spike-city-layout-and-navigation.md) | Spike: the city's layout rules and navigation feel, with fake data | cv-public-vanilla | in_progress | tech-product-owner | — | |
 | [T-412](T-412-decide-contact-and-others-data.md) | Decide the data behind the centre's contact and the others district | cross-repo | todo |  | — | |
 | [T-413](T-413-city-tooling-three-lazy-chunk-budget-and-smoke-test.md) | Tooling: add Three.js as a lazy chunk, a size budget gate and a headless WebGL smoke test | cv-public-vanilla | todo |  | T-411 | |
 | [T-414](T-414-city-layout-engine.md) | Pure layout engine: CV payload to a city plan, with tests | cv-public-vanilla | todo |  | T-411, T-412 | |
