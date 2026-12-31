@@ -7,6 +7,7 @@ Status: **proposed, for the human's review** (H1). Prototype: branch `spike/city
 - Same repo (`cv-public-vanilla`), Three.js as a lazy-loaded chunk. Look 1 (low-poly, procedural) first, Look 2 (landmarks) later.
 - The HTML CV stays the default and the fallback, with a visible 3D on/off switch.
 - Compact city, global view first, every section visible.
+- **Data decisions (T-412, 2026-12-31):** email and phone stay private. The centre gets a "Contact me" house with a form, which mails the owner from the server, with abuse guards (T-214). No "others" district: languages stay in skills, and certifications and awards join the education district as `education.kind` (`DEGREE | CERTIFICATION | AWARD`). The address house is labelled "Location".
 
 ## The city
 
@@ -27,9 +28,9 @@ An empty section produces no district (the repo rule: render nothing). The city 
 
 | Zone | Data | Building | Distance from the centre | Size |
 |---|---|---|---|---|
-| Centre | person | **houses with a triangle roof**, one per field: name, headline, address, summary, phone, email. Unused lots stay bare ground | fixed order, in reading order | fixed |
+| Centre | person | **houses with a triangle roof**, one per field: name, headline, location, summary, plus a **Contact me** house (form; email and phone are never shown). Unused lots stay bare ground | fixed order, in reading order | fixed |
 | Financial | experience | **tall towers** | closer to now = closer to the centre; a current job comes first and is more saturated | height = months worked (capped) |
-| Campus | education | **small, wide, low buildings** | same rule | footprint = duration |
+| Campus | education, certifications, awards | **small, wide, low buildings**, a smaller variant per `kind` | same rule | footprint = duration |
 | Leisure | skills | **small square buildings with a flat roof slab** | the higher the level, the closer to the centre | footprint and height = level (4 steps) |
 | Industrial | projects | **factories with three triangle roofs in a line** | same time rule | length and height = duration |
 
@@ -58,10 +59,11 @@ Also: keyboard `+` and `-` zoom, arrow keys cycle through districts, zoom limits
 | Data | Today | Suggestion |
 |---|---|---|
 | Item order | The contract sorts experience, education and projects by `startDate` descending and forbids re-sorting in a frontend. The spike sorts by *end* date, because "closer to now" means the end. | Production uses the contract's order. If the city then looks wrong for long-running items, change the contract (a domain service task) instead of sorting in the client. |
-| Email and phone | In the database; the public payload strips them (contract rule 5). The spike's houses use fake values. | Decide in T-412. The two houses exist only if the data becomes public. |
-| Street address | Not in the model, only `location` (a city text). | Label the house "Location", or add an address field. |
-| Links (LinkedIn, GitHub), photo | Not in the model. | Links in the free centre lots; a photo on the panel. |
-| Languages, certifications, interests | Not in the model. | The "others" district, a fifth strip at the centre's free corner (T-412). |
+| Email and phone | In the database; the public payload strips them (contract rule 5). The spike's houses use fake values. | **Decided: both stay private.** A "Contact me" form replaces them (T-214, T-423). `phone` is used by no service and stays unused. |
+| Street address | Not in the model, only `location` (a city text). | **Decided:** label the house "Location". |
+| Links (LinkedIn, GitHub), photo | Not in the model. | Not planned. Free centre lots stay available if wanted later. |
+| Languages | A skill with a category such as Languages | **Decided:** stay in the skills district. |
+| Certifications, awards | Not in the model | **Decided:** the education district, as `education.kind` (T-509, T-160, T-161). |
 | Experience `location` and `description` | In the model | In the building's panel. |
 | Education `fieldOfStudy` | In the model | Second line in the panel. |
 | Project `description` and `repoUrl` | In the model | In the panel, the repo as a button; a small flag on the factory if a repo exists. |
@@ -92,7 +94,7 @@ Also: keyboard `+` and `-` zoom, arrow keys cycle through districts, zoom limits
 4. Touch labels crowd each other near the centre. Push them outward from the centre.
 5. In a portrait phone the city is fitted to the width and leaves empty space above and below. A default rotation that makes the city taller helps.
 6. Picking works with instanced meshes (instance id maps to a building). No extra libraries were needed.
-7. The "others" district has no data, so its attachment point (the centre's free corner) is untested.
+7. There is no "others" district any more, so the centre's free corner is not needed.
 
 ## Proposed budgets (for T-413's CI gate and T-419)
 
@@ -105,5 +107,4 @@ Also: keyboard `+` and `-` zoom, arrow keys cycle through districts, zoom limits
 
 1. Approve this design, or say what to change.
 2. The rotate-versus-move conflict above.
-3. T-412: what goes in "others", which contact data is public, and "Location" versus a real address.
-4. A phone test of the prototype.
+3. A phone test of the prototype.

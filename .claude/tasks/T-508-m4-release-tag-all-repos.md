@@ -6,7 +6,7 @@ status: todo
 owner:
 branch: chore/m4-release
 pr:
-depends_on: [T-420, T-412]
+depends_on: [T-420, T-422, T-423, T-308, T-424]
 risk: normal
 security_review: false
 ---

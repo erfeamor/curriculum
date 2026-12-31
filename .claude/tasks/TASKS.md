@@ -12,7 +12,7 @@ The order to claim in. It is **advice, refreshed at every board-sync**. `depends
 - Nothing is dated and due. Start with the **Next** items below.
 
 **Next** (unscheduled, claim in any order)
-- **M4 (the 3D city):** start with [T-411](T-411-spike-city-layout-and-navigation.md), the spike, and [T-412](T-412-decide-contact-and-others-data.md), the data decision; both are free to claim. The rest of M4 follows `depends_on`.
+- **M4 (the 3D city):** the spike (T-411) and the data decision (T-412) are done. Claimable now: [T-509](T-509-contract-education-kind-and-contact-endpoint.md) (contract), [T-413](T-413-city-tooling-three-lazy-chunk-budget-and-smoke-test.md) (tooling) and [T-074](T-074-ses-contact-mail.md) (SES check). The rest follows `depends_on`.
 - [T-307](T-307-admin-sign-out-button.md): the admin has no way to sign out.
 
 **Later / conditional**
@@ -27,12 +27,12 @@ The order to claim in. It is **advice, refreshed at every board-sync**. `depends
 
 ## M4 — The CV as a 3D city
 
-Decided 2026-12-29: `cv-public-vanilla` gains a lazy-loaded Three.js city (**option B**: same repo, the HTML CV stays the default and the fallback, with a visible 3D on/off switch). **Look 1** (low-poly, procedural, isometric camera, click-to-fly) first; Look 2 (landmarks) is conditional (T-421). Districts: centre = person and contact; financial = experience; university campus = education; leisure = skills; industrial = projects; plus a new district for "others". **Open data gap:** the public payload carries no contact and no fifth section ([T-412](T-412-decide-contact-and-others-data.md)). Order: spike first, then tooling, layout, scene, navigation, panels, entry/fallback, performance, docs, tag.
+Decided 2026-12-29: `cv-public-vanilla` gains a lazy-loaded Three.js city (**option B**: same repo, the HTML CV stays the default and the fallback, with a visible 3D on/off switch). **Look 1** (low-poly, procedural, isometric camera, click-to-fly) first; Look 2 (landmarks) is conditional (T-421). Districts: centre = person and contact; financial = experience; university campus = education; leisure = skills; industrial = projects; plus **No "others" district** ([T-412](T-412-decide-contact-and-others-data.md), decided 2026-12-31): languages stay in skills, certifications and awards join education as `education.kind`, and the centre gets a "Contact me" form (email stays private). Data work: T-509 first, then T-160, T-161, T-213, T-214, T-308, T-422, T-423, T-424; infra T-074. Order: spike first, then tooling, layout, scene, navigation, panels, entry/fallback, performance, docs, tag.
 
 | ID | Title | Repo | Status | Owner | Depends on | PR |
 |----|-------|------|--------|-------|------------|----|
 | [T-411](T-411-spike-city-layout-and-navigation.md) | Spike: the city's layout rules and navigation feel, with fake data | cv-public-vanilla | done | tech-product-owner | — | [#150](https://github.com/erfeamor/curriculum/pull/150) |
-| [T-412](T-412-decide-contact-and-others-data.md) | Decide the data behind the centre's contact and the others district | cross-repo | todo |  | — | |
+| [T-412](T-412-decide-contact-and-others-data.md) | Decide the data behind the centre's contact and the others district | cross-repo | done | tech-product-owner | — | none |
 | [T-413](T-413-city-tooling-three-lazy-chunk-budget-and-smoke-test.md) | Tooling: add Three.js as a lazy chunk, a size budget gate and a headless WebGL smoke test | cv-public-vanilla | todo |  | T-411 | |
 | [T-414](T-414-city-layout-engine.md) | Pure layout engine: CV payload to a city plan, with tests | cv-public-vanilla | todo |  | T-411, T-412 | |
 | [T-415](T-415-city-scene-look-1.md) | Scene: render the plan as a low-poly city (Look 1) | cv-public-vanilla | todo |  | T-413, T-414 | |
@@ -41,7 +41,17 @@ Decided 2026-12-29: `cv-public-vanilla` gains a lazy-loaded Three.js city (**opt
 | [T-418](T-418-city-entry-fallback-and-3d-toggle.md) | Entry, fallback and a 3D off switch | cv-public-vanilla | todo |  | T-413 | |
 | [T-419](T-419-city-performance-and-mobile-pass.md) | Performance and mobile pass against the budget | cv-public-vanilla | todo |  | T-416, T-417, T-418 | |
 | [T-420](T-420-city-docs-and-deploy-check.md) | Docs and the live check on erfeamor.com | cross-repo | todo |  | T-419 | |
-| [T-508](T-508-m4-release-tag-all-repos.md) | Tag M4 in all nine repos | cross-repo | todo |  | T-420, T-412 | |
+| [T-509](T-509-contract-education-kind-and-contact-endpoint.md) | Contract: education kind and the contact endpoint | cross-repo | todo |  | T-412 | |
+| [T-160](T-160-education-kind-migration.md) | Migration: education.kind | cv-database | todo |  | T-509 | |
+| [T-161](T-161-domain-education-kind.md) | Domain service: education.kind with validation | cv-domain-service | todo |  | T-160, T-509 | |
+| [T-213](T-213-bff-pass-education-kind.md) | BFF: pass education.kind through the aggregate | cv-bff-node | todo |  | T-161 | |
+| [T-214](T-214-bff-contact-endpoint.md) | BFF: the contact endpoint with abuse guards | cv-bff-node | todo |  | T-509, T-074 | |
+| [T-074](T-074-ses-contact-mail.md) | SES identity and sending permission for the contact endpoint | cv-infra | todo |  | T-412 | |
+| [T-308](T-308-admin-education-kind-field.md) | Admin: choose the education kind | cv-admin-react | todo |  | T-161 | |
+| [T-422](T-422-city-education-kinds.md) | City: certifications and awards in the education district | cv-public-vanilla | todo |  | T-415, T-213 | |
+| [T-423](T-423-city-contact-house-and-form.md) | Contact: the centre's Contact me house and form | cv-public-vanilla | todo |  | T-214, T-417, T-418 | |
+| [T-424](T-424-react-site-education-kind.md) | cv-public-react: show the education kind | cv-public-react | todo |  | T-213 | |
+| [T-508](T-508-m4-release-tag-all-repos.md) | Tag M4 in all nine repos | cross-repo | todo |  | T-420, T-422, T-423, T-308, T-424 | |
 | [T-421](T-421-city-look-2-landmarks.md) | Look 2: a glTF landmark per district (conditional) | cv-public-vanilla | todo |  | T-419 | |
 
 ## M3 — Cost first, on erfeamor.com — done 2026-11-15, tagged `M3`
