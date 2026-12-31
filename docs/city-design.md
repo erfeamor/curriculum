@@ -1,65 +1,109 @@
 # The CV as a 3D city: design (T-411 spike)
 
-Status: **proposed**, waiting for the human's approval (H1). Prototype: branch `spike/city-prototype` in `cv-public-vanilla` (throwaway, never merged). Try it with `npm run dev` there and open `/spike.html?n=6` (a realistic CV) or `?n=40` (stress).
+Status: **proposed, for the human's review** (H1). Prototype: branch `spike/city-prototype` in `cv-public-vanilla` (throwaway, never merged), three rounds, last commit `2d45a46`. Try it: `git checkout spike/city-prototype && npm run dev -- --host`, then open `/spike.html?n=6` (a realistic CV) or `?n=40` (stress). Add `&touch=1` to see the touch labels on a laptop.
 
-## Decisions already taken (2026-12-29)
+## Decisions taken (2026-12-29 to 2026-12-31)
 
-Same repo (`cv-public-vanilla`), Three.js as a lazy-loaded chunk. Look 1 (low-poly, procedural) first, Look 2 (landmarks) later. The HTML CV stays the default and the fallback, with a visible 3D on/off switch. Districts: centre (person and contact), financial (experience), university campus (education), leisure (skills), industrial (projects), plus one for "others". Contact and "others" have no public data today (T-412).
+- Same repo (`cv-public-vanilla`), Three.js as a lazy-loaded chunk. Look 1 (low-poly, procedural) first, Look 2 (landmarks) later.
+- The HTML CV stays the default and the fallback, with a visible 3D on/off switch.
+- Compact city, global view first, every section visible.
 
-## The mapping: data to geometry
+## The city
 
-One footprint cell per item. Items keep the order received (the domain service owns ordering). Same payload gives the same city: no randomness, colour comes from a hash of the item's label.
+```
+                 financial (experience)
+                        |
+   industrial ---- [ centre ] ---- campus
+   (projects)    (about me)      (education)
+                        |
+                 leisure (skills)
+```
 
-| District | Item | Building | What the data controls |
-|---|---|---|---|
-| Centre | person | one tower on a round plaza | fixed. Contact will be a kiosk on the plaza if T-412 provides it |
-| Financial | experience | tower | height = months worked (3 plus months/6, capped at 24); a current job (`endDate` null) is more saturated |
-| Campus | education | wide, low building | height = duration (capped at 6); current is more saturated |
-| Leisure | skill | small block | footprint and height = proficiency (4 levels); skills of one category sit together |
-| Industrial | project | warehouse | height = duration (capped at 10); current is more saturated |
-| Others | unknown | not built | decided in T-412 |
+The **centre** is a square with a cross of streets and four blocks of 2 x 2 lots. **Each district is a strip that touches one side of the centre square.** Its main street continues the centre's street, and the buildings stand on both sides of it. When a district has many items it gets more parallel streets, capped so it is never wider than the centre's side (otherwise neighbouring districts overlap). Beyond that it grows longer. A base street connects the parallel streets at the centre.
 
-**Growth.** Each district is a grid of about √n columns, so it grows in both directions with the data. Its avenue from the plaza lengthens with it. **An empty section produces no district** and no road (the repo rule: render nothing).
+An empty section produces no district (the repo rule: render nothing). The city is deterministic: the same payload gives the same city, and colours come from a hash of the label.
 
-**Text is never in 3D.** A building opens an HTML panel with the escaped renderers that exist today.
+### What each district shows
 
-## Navigation (what the prototype does)
+| Zone | Data | Building | Distance from the centre | Size |
+|---|---|---|---|---|
+| Centre | person | **houses with a triangle roof**, one per field: name, headline, address, summary, phone, email. Unused lots stay bare ground | fixed order, in reading order | fixed |
+| Financial | experience | **tall towers** | closer to now = closer to the centre; a current job comes first and is more saturated | height = months worked (capped) |
+| Campus | education | **small, wide, low buildings** | same rule | footprint = duration |
+| Leisure | skills | **small square buildings with a flat roof slab** | the higher the level, the closer to the centre | footprint and height = level (4 steps) |
+| Industrial | projects | **factories with three triangle roofs in a line** | same time rule | length and height = duration |
 
-Isometric orthographic camera. Three ways to reach any district, each one action: the district menu, a click or tap on the ground or a building, and the arrow keys (Escape returns to the centre). A minimap shows where the camera is. The camera flies via the plaza along the avenue, and jumps when `prefers-reduced-motion` is on. Buttons are 44 px tall. Free orbit is not built (optional, off by default).
+**Text is never in 3D.** A building opens an HTML panel with the existing escaped renderers.
+
+## Navigation
+
+### In the prototype
+Overview first (the camera fits the whole city to the window). Hover shows a tooltip on a district with a mouse; touch devices show a label over every district all the time. A still click or tap on a district flies there. Inside a district a click on a building opens its panel, and a click on empty ground returns to the overview. A district menu, a minimap and the arrow keys (Escape = overview) give the same targets.
+
+### Required in the final implementation (human, 2026-12-31)
+| Gesture | Mouse | Touch |
+|---|---|---|
+| Zoom | wheel (zooms toward the pointer) | pinch with two fingers |
+| Move (pan) | left button drag | two fingers dragging together at the same distance |
+| Rotate around the centre | **right button drag, or Shift + left drag** (proposed) | **one-finger drag** |
+| Travel to a district | click | tap |
+| Back to overview | Escape, the Overview button, or a click on empty ground | the Overview button, or a tap on empty ground |
+
+Also: keyboard `+` and `-` zoom, arrow keys cycle through districts, zoom limits (not closer than a single building, not farther than the whole city), `prefers-reduced-motion` jumps instead of flying, and a pointer that moves less than a few pixels is a click, never a drag.
+
+**Conflict to decide:** you asked for a left-button drag to *move*, and earlier for a drag to *rotate*. The table gives the left button to moving and puts rotation on the right button (or Shift + left) on a mouse. Touch keeps the one-finger drag for rotation. Say if you prefer it the other way round.
+
+## Data in the model that the map does not use yet
+
+| Data | Today | Suggestion |
+|---|---|---|
+| Item order | The contract sorts experience, education and projects by `startDate` descending and forbids re-sorting in a frontend. The spike sorts by *end* date, because "closer to now" means the end. | Production uses the contract's order. If the city then looks wrong for long-running items, change the contract (a domain service task) instead of sorting in the client. |
+| Email and phone | In the database; the public payload strips them (contract rule 5). The spike's houses use fake values. | Decide in T-412. The two houses exist only if the data becomes public. |
+| Street address | Not in the model, only `location` (a city text). | Label the house "Location", or add an address field. |
+| Links (LinkedIn, GitHub), photo | Not in the model. | Links in the free centre lots; a photo on the panel. |
+| Languages, certifications, interests | Not in the model. | The "others" district, a fifth strip at the centre's free corner (T-412). |
+| Experience `location` and `description` | In the model | In the building's panel. |
+| Education `fieldOfStudy` | In the model | Second line in the panel. |
+| Project `description` and `repoUrl` | In the model | In the panel, the repo as a button; a small flag on the factory if a repo exists. |
+| Skill `category` | Today only a sort key | Roof colour with a legend. Not a street, because that would break the level ordering. |
+| Project `startDate` | Optional; undated projects sort last | They sit at the far end of the street. |
+| Education `endDate` | Optional; null = still studying | The same "current" marker as work experience. |
+| `createdAt`, `updatedAt` | In the database, not in the payload | An "updated on" sign in the centre, if wanted. |
+| `id`, `version` | Internal | Never shown. |
 
 ## Measurements
 
 | What | Result |
 |---|---|
-| Lazy chunk, with the prototype | 478 kB raw, **122 kB gzip, 100 kB brotli** (Three.js tree-shaken by Vite) |
-| Today's HTML CV bundle | 3.5 kB raw, unchanged because the city loads on demand |
-| Draw calls | 15 (one instanced mesh per district), 10 on the phone-size view |
-| Triangles | 650 (6 items) and 2,900 (40 items) |
-| JS heap | 10 MB |
-| Frame cost, CPU side | about 0.45 ms |
-| Frame rate | 43 to 56 fps **on software rendering** (headless Chromium, SwiftShader), idle scene |
+| Lazy chunk, round 3 prototype | 509 kB raw, **132 kB gzip** (122 kB in round 1) |
+| Today's HTML CV bundle | 3.5 kB, unchanged because the city loads on demand |
+| Draw calls | one body mesh per district plus one per roof type: under 25 |
+| JS heap | about 10 MB |
+| Frame cost, CPU side | under 1 ms |
+| Frame rate | 43 to 56 fps **on software rendering** (headless Chromium, no GPU) |
 
-**Honest limit:** these were measured on a laptop with no GPU, in a headless browser. Draw calls, triangles and bundle size are exact. The frame rate says only that the scene is cheap; it is **not** a phone result. A real phone measurement is still missing and only the human can take it.
+**Honest limit:** this ran on a laptop with no GPU, in a headless browser. Weights and draw calls are exact. The frame rate only says the scene is cheap; it is **not** a phone result. A phone measurement is still missing, and only the human can take it.
 
 ## Findings from the prototype
 
-1. **Districts overlapped at 40 items.** A district's distance depended only on its own size, so perpendicular districts collided. Fixed in the prototype: the near edge of every district clears the largest district's half-size. Cost: one big district pushes the others away and the city gets sparse. Alternative if that looks bad: cap a district's footprint and add rows.
-2. **The minimap must scale to the plan.** It used a fixed scale and lost districts at 40 items. Compute the scale from the plan's bounds.
-3. **Category blocks in the leisure district are invisible.** Skills are grouped, but nothing separates the groups. Add a street gap between categories.
-4. **Whole-district views get small at 40 items.** Zoom to the block or the building being looked at, not the district.
-5. **Colour.** Hashed hues alone looked muddy. One base hue per district with a small hash variation reads better. Check contrast for the panels, not the buildings.
-6. **The "others" diagonal is not tested.** There is no data for it. A district on a diagonal needs its own clearance rule; decide when T-412 says what it holds.
-7. The picking and fly code works with instanced meshes, so a click maps to an item through `instanceId`. No extra libraries were needed.
+1. A district's distance must clear its neighbours, and its width must not exceed the centre's side; otherwise perpendicular districts overlap.
+2. With 40 items per section the skills street is very long (120 skills) and the overview gets small. A realistic CV looks right. Options if it matters: a cap with a "more" marker, or more parallel streets with smaller buildings.
+3. The minimap must scale to the plan's bounds.
+4. Touch labels crowd each other near the centre. Push them outward from the centre.
+5. In a portrait phone the city is fitted to the width and leaves empty space above and below. A default rotation that makes the city taller helps.
+6. Picking works with instanced meshes (instance id maps to a building). No extra libraries were needed.
+7. The "others" district has no data, so its attachment point (the centre's free corner) is untested.
 
 ## Proposed budgets (for T-413's CI gate and T-419)
 
-- Lazy city chunk: **at most 160 kB gzip** (122 kB measured; the headroom is for picking, panels glue and Look 1 polish).
+- Lazy city chunk: **at most 180 kB gzip** (132 kB measured; the headroom is for panels, zoom and pan, and polish).
 - The main chunk must not grow beyond a few hundred bytes.
-- Draw calls at most 40; triangles at most 50,000; JS heap at most 100 MB.
+- At most 40 draw calls, 50,000 triangles and 100 MB of JS heap.
 - At least **30 fps on a mid-range phone**, to be confirmed on the human's phone before T-419 closes.
 
 ## Open for the human
 
-1. Approve the mapping, navigation and budgets, or say what to change.
-2. Try the prototype on a phone (`npm run dev -- --host`, then open `/spike.html?n=6` on the phone's browser) and report whether it feels easy and smooth.
-3. T-412: what goes in "others", and which contact links are public.
+1. Approve this design, or say what to change.
+2. The rotate-versus-move conflict above.
+3. T-412: what goes in "others", which contact data is public, and "Location" versus a real address.
+4. A phone test of the prototype.

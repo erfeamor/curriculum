@@ -31,4 +31,4 @@ The idea (human, 2026-12-29): render the CV as a 3D city. Before any production 
 
 ## Progress (2026-12-29)
 
-Design doc: [docs/city-design.md](../../docs/city-design.md). Prototype: `cv-public-vanilla` branch `spike/city-prototype` (throwaway). Waiting for the human: approval of the design (H1) and a phone test. Closes when the design PR merges.
+Design doc: [docs/city-design.md](../../docs/city-design.md), updated 2026-12-31 after three prototype rounds. Prototype: `cv-public-vanilla` branch `spike/city-prototype` (throwaway). Waiting for the human: review of the PR (H1) and a phone test. Closes when the design PR merges.
