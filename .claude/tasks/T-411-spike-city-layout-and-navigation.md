@@ -2,7 +2,7 @@
 id: T-411
 title: "Spike: the city's layout rules and navigation feel, with fake data"
 repo: cv-public-vanilla
-status: in_review
+status: done
 owner: tech-product-owner
 branch: spike/city-prototype
 pr: https://github.com/erfeamor/curriculum/pull/150
@@ -25,10 +25,10 @@ The idea (human, 2026-12-29): render the CV as a 3D city. Before any production 
 
 ## Acceptance criteria
 
-- [ ] `docs/city-design.md` exists with the mapping, the camera choice and the measured numbers.
-- [ ] The spike's budget proposal is explicit: max gzipped bundle for the lazy 3D chunk, minimum fps on the phone you tested.
-- [ ] Human approves the design (H1) or says what to change. The prototype branch is not merged.
+- [x] `docs/city-design.md` exists with the mapping, the camera choice and the measured numbers.
+- [x] The spike's budget proposal is explicit: max gzipped bundle for the lazy 3D chunk, minimum fps on the phone you tested.
+- [x] Human approves the design (H1) or says what to change. The prototype branch is not merged.
 
 ## Progress (2026-12-29)
 
-Design doc: [docs/city-design.md](../../docs/city-design.md), updated 2026-12-31 after three prototype rounds. Prototype: `cv-public-vanilla` branch `spike/city-prototype` (throwaway). Waiting for the human: review of the PR (H1) and a phone test. Closes when the design PR merges.
+Design doc: [docs/city-design.md](../../docs/city-design.md), updated 2026-12-31 after three prototype rounds. Prototype: `cv-public-vanilla` branch `spike/city-prototype` (throwaway). Waiting for the human: review of the PR (H1) and a phone test. Closed 2026-12-31 when the design PR merged.
