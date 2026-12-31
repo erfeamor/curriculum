@@ -27,3 +27,7 @@ Decide with the human, then file the follow-up tasks (this task decides, it does
 
 - [ ] A written decision in this file: what is public, which fields, which section.
 - [ ] Follow-up tasks filed for every repo it touches, with the contract change first. If the choice is "later", T-414 treats both as absent.
+
+## Update after the T-411 spike (2026-12-31)
+
+The centre now has one house per personal field (name, headline, address, summary, phone, email). Phone and email are stripped from the public payload today, and the model has only a `location` text, no street address. The full list of unused data is in [docs/city-design.md](../../docs/city-design.md).

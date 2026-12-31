@@ -26,3 +26,7 @@ The mapping from data to geometry is the part worth testing, and it needs no Web
 
 - [ ] Tests cover the cases above and pass; lint is clean.
 - [ ] The module imports nothing from `three`.
+
+## Update after the T-411 spike (2026-12-31)
+
+The layout is the one in [docs/city-design.md](../../docs/city-design.md): a square centre of houses, one strip per district touching its side, time or level as distance from the centre. Use the contract's order (`startDate` descending), never a client sort; if the city looks wrong for long-running items, that is a contract change, not a client sort. Tests cover districts never wider than the centre's side and never overlapping.
